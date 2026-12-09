@@ -1,47 +1,47 @@
 # Registro de uso de IA — Valhalla Landing (`PROMPTS.md`)
 
 ## Declaración general
-Durante el desarrollo de la landing page de **Valhalla** utilicé asistencia de IA de forma puntual como apoyo técnico y de mentoría paso a paso, manteniendo la toma de decisiones, revisión del código y comprensión de cada línea bajo mi responsabilidad.
+Durante el desarrollo de la landing page de **Valhalla** utilicé asistencia de IA de forma puntual como mentoría técnica paso a paso, revisando, probando y ajustando cada fragmento de código antes de integrarlo al repositorio.
 
 ---
 
 ## Prompt 1: Estructura HTML5 semántica sin JavaScript
-* **Objetivo:** Definir la estructura semántica de `index.html` con todas las secciones oficiales de Valhalla, navegación por anclas y componentes interactivos nativos sin JavaScript.
+* **Objetivo:** Construir el esqueleto semántico de `index.html` con todas las secciones oficiales de Valhalla, navegación por anclas y componentes interactivos nativos sin JavaScript.
 * **Prompt exacto:** "Construye la estructura HTML5 semántica de `index.html` para la landing page de Valhalla usando las secciones oficiales, enlaces internos a anclas y `<details>`/`<summary>` sin JavaScript."
-* **Técnica aplicada:** Tarea específica con restricciones claras (HTML5 semántico, sin JS, textos oficiales).
-* **Resumen de lo que respondió la IA:** Entregó el esqueleto completo con `<header>`, `<main>`, `<section>`, `<article>`/`<ul>` y `<details>` para preguntas frecuentes y menú móvil.
-* **Qué conservé o cambié y por qué:** Conservé la semántica y los textos oficiales, y revisé que cada `id` fuera único y que los enlaces apuntaran a las anclas correctas del mismo `index.html`.
+* **Técnica aplicada:** Definición clara de tarea con restricciones técnicas estrictas (HTML5 semántico, cero JS, textos oficiales).
+* **Resumen de lo que respondió la IA:** Generó la estructura con `<header>`, `<nav>`, `<main>`, `<section>`, `<aside>`, `<blockquote>`, `<figure>` y `<details>` para el menú móvil y preguntas frecuentes.
+* **Qué conservé o cambié y por qué:** Conservé la semántica general y los textos; corregí un `id` duplicado en `#faq` (`faq-newsletter-title`), añadí `id="top"` en `<body>` para el botón **Volver arriba ↑** y cambié el contenedor de indicadores de testimonios de `<div>` a `<nav>` tras verificarlo en el validador W3C.
 
 ---
 
-## Prompt 2: Estilos CSS vanilla mobile-first con tokens obligatorios
-* **Objetivo:** Crear `css/styles.css` con las variables CSS del sistema de diseño, enfoque mobile-first (`320 px` a `1440 px+`), Flexbox y Grid.
-* **Prompt exacto:** "Crea `css/styles.css` con las variables de color, tipografía Inter, radios de borde y layouts en Flexbox y Grid con enfoque mobile-first y clases en inglés."
-* **Técnica aplicada:** Contexto del sistema de diseño + restricciones de CSS vanilla y nombres en inglés.
-* **Resumen de lo que respondió la IA:** Generó `:root` con los tokens, reglas base, componentes de botones/tarjetas/formularios y media queries para tablet y escritorio.
-* **Qué conservé o cambié y por qué:** Conservé los tokens y la estructura en capas; ajusté detalles como el botón "Volver arriba" enlazándolo a `#top` en el `<body>` y refiné el diseño en cápsula del formulario.
+## Prompt 2: Estilos CSS vanilla mobile-first y estados interactivos sin JS
+* **Objetivo:** Implementar `css/styles.css` con las variables obligatorias, diseño mobile-first en Flexbox y Grid, resaltado `:target` en testimonios e indicador `+` en preguntas frecuentes.
+* **Prompt exacto:** "Quiero que los botones 1, 2 y 3 de testimonios resalten cada tarjeta en orden al hacer clic y que las preguntas frecuentes tengan un círculo con signo más a la derecha sin usar JavaScript."
+* **Técnica aplicada:** Contexto visual mediante captura de referencia + restricción de CSS puro sin scripts.
+* **Resumen de lo que respondió la IA:** Propuso `.testimonial-card:target` con borde `--color-accent` y `scroll-margin-top`, además de `.faq-question::after` con `content: "+"` y rotación de `45deg` en `.faq-item[open]`.
+* **Qué conservé o cambié y por qué:** Conservé ambas soluciones en CSS puro y ajusté los paddings laterales de `.container` (`1rem`, `1.5rem`, `2rem` con `max-width: 1152px`) para que todas las secciones alinearan exactamente al mismo ancho que la sección de precios.
 
 ---
 
-## Prompt 3: Uso de íconos SVG desde `assets/icons/`
-* **Objetivo:** Integrar los íconos SVG de servicios en `assets/icons/` y enlazarlos limpiamente en `index.html`.
-* **Prompt exacto:** "Tengo el código de un ícono SVG; ¿cómo lo guardo en `assets/icons/` y cómo lo enlazo en `index.html`?"
-* **Técnica aplicada:** Pregunta práctica con contexto de carpeta y archivo.
-* **Resumen de lo que respondió la IA:** Explicó cómo guardar el `.svg` en `assets/icons/`, enlazarlo con `<img>` (`alt=""` decorativo) y cuidar el color del trazo.
-* **Qué conservé o cambié y por qué:** Guardé los archivos en `assets/icons/` y los referencié en `index.html` verificando nombres y rutas relativas.
+## Prompt 3: Enlace de íconos SVG desde `assets/icons/`
+* **Objetivo:** Guardar los íconos SVG de la sección *Cómo funciona* como archivos independientes en `assets/icons/` y referenciarlos correctamente en `index.html`.
+* **Prompt exacto:** "Tengo el código del SVG y lo guardé desde Visual Studio Code en `assets/icons/`; ¿cómo cambio entonces el `index.html`?"
+* **Técnica aplicada:** Pregunta contextualizada sobre estructura de carpetas y buenas prácticas de accesibilidad.
+* **Resumen de lo que respondió la IA:** Indicó reemplazar el `<svg>` en línea por `<img src="assets/icons/..." alt="" width="24" height="24">` dentro del `<span class="service-icon" aria-hidden="true">` y revisar el atributo `stroke` dentro del archivo `.svg`.
+* **Qué conservé o cambié y por qué:** Apliqué la referencia con `<img>` y `alt=""` decorativo para mantener el HTML limpio y aprovechar la carpeta `assets/icons/`.
 
 ---
 
-## Prompt 4: Sección `#pricing` con Tailwind CSS v3 (Plus A)
-* **Objetivo:** Implementar la sección de precios con Tailwind CSS v3.4.17 sin afectar el CSS vanilla del resto de la página.
-* **Prompt exacto:** "Configura Tailwind CSS v3.4.17 con `preflight` desactivado y extiende los colores, fuente y radios para construir la sección `#pricing` con los planes Básico, Pro y Empresa."
-* **Técnica aplicada:** Restricciones técnicas estrictas (versión fija, `preflight: false`, alcance limitado a `#pricing`).
-* **Resumen de lo que respondió la IA:** Propuso el script de CDN `3.4.17`, el bloque `tailwind.config` con `corePlugins: { preflight: false }` y las tarjetas de precios responsivas.
-* **Qué conservé o cambié y por qué:** Conservé la configuración acotada para que el núcleo siga gobernado por `css/styles.css` y verifiqué los tres planes y el enlace a `#faq`.
+## Prompt 4: Sección `#pricing` con Tailwind CSS v3.4.17 (Plus A)
+* **Objetivo:** Implementar la sección de precios utilizando Tailwind CSS v3 por CDN sin alterar los estilos vanilla del resto de la página.
+* **Prompt exacto:** "Implementemos el Plus A en `#pricing` con Tailwind CSS v3.4.17 desactivando `preflight` y usando los colores, fuente y radios de Valhalla."
+* **Técnica aplicada:** Restricciones técnicas explícitas (versión fija `3.4.17`, `corePlugins: { preflight: false }`, alcance exclusivo en `#pricing`).
+* **Resumen de lo que respondió la IA:** Entregó la configuración de `tailwind.config` en el `<head>` y el marcado de las tarjetas **Básico**, **Pro** y **Empresa** con clases utilitarias responsivas y estados `hover:` y `focus-visible:`.
+* **Qué conservé o cambié y por qué:** Conservé la configuración acotada y el diseño de las tres tarjetas, ajustando el contenedor interno a `max-w-[1152px]` para igualar el ancho del resto de secciones.
 
 ---
 
-## Reflexión final: errores o imprecisiones de la IA y cómo los detecté
-* **Detalle al enlazar `css/styles.css`:** En una edición rápida del `<head>` faltó cerrar con `>` la etiqueta `<link rel="stylesheet" href="css/styles.css">`; lo detecté al revisar el marcado y al inspeccionar cómo cargaban los estilos.
-* **ID duplicado en `#faq`:** Se repitió `id="faq-title"` en dos elementos; lo detecté revisando la validez semántica y unicidad de los identificadores en el HTML.
-* **Envío de formulario con `method="post"` en sitio estático:** Usar `POST` hacia un ancla sin backend puede generar error en entornos estáticos; lo detecté al probar el envío del correo y cambiarlo a `method="get"` con validación HTML5 nativa.
+## Reflexión final: errores o imprecisiones detectados y cómo los corregí
+1. **Error de validación W3C con `aria-label` en `<div>`:** Inicialmente el contenedor `.testimonial-indicators` era un `<div>` con `aria-label`. Al pasar `index.html` por el **Nu Html Checker (W3C)** apareció un error indicando que `aria-label` no debe usarse en un `<div>` sin rol semántico. Lo detecté gracias al validador y lo corregí cambiándolo por `<nav aria-label="Seleccionar testimonio">`.
+2. **Error al enviar formularios con `method="post"` sin backend:** En una versión previa los formularios tenían `method="post"`, lo cual falla en servidores estáticos al no existir backend. Lo detecté al probar el envío en el navegador y lo resolví cambiando a `method="get"` con validación nativa `type="email" required`.
+3. **Diferencia de ancho lateral entre `#pricing` y las secciones previas:** Al comparar visualmente Testimonios y Precios en escritorio noté que `.container` tenía `1200px` y `1.25rem` de padding mientras Tailwind usaba `1152px` (`max-w-6xl`) y `2rem` (`lg:px-8`). Lo corregí igualando `--container-max: 1152px` y los paddings responsivos de `.container`.
