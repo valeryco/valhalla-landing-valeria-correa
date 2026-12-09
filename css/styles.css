@@ -482,7 +482,6 @@ h3 {
   grid-template-columns: 1fr;
   gap: 1.5rem;
 }
-
 .testimonial-card {
   display: flex;
   flex-direction: column;
@@ -490,8 +489,16 @@ h3 {
   padding: 1.75rem;
   border-radius: var(--radius-card);
   background-color: var(--color-surface);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  scroll-margin-top: 96px;
+  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
+.testimonial-card:target {
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 2px rgba(214, 249, 138, 0.35), 0 14px 30px rgba(0, 0, 0, 0.35);
+  transform: translateY(-4px);
+}
 .testimonial-author {
   display: flex;
   align-items: center;
